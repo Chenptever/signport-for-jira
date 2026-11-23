@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation &amp; User Guide | Signport for Jira</title>
+  <meta name="description" content="Complete user guide for Signport for Jira: 9 built-in templates, 5 export formats, worklog reconciliation, custom Word/Excel/HTML templates, role permissions, and Acceptance Record verification.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Signport for Jira</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="docs.html" aria-current="page">Documentation</a></li>
+          <li><a href="privacy.html">Privacy &amp; Security</a></li>
+          <li><a href="terms.html">Terms / EULA</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="main-content" tabindex="-1">Signport Documentation &amp; User Guide</h1>
+    <div class="meta-bar">
+      <span><strong>Version:</strong> <code>1.0.0</code></span>
+      <span><strong>Platform:</strong> Jira Cloud (Native Atlassian Forge)</span>
+    </div>
+
+    <h2>1. Where to Open Signport in Jira</h2>
+    <ul>
+      <li><strong>Project Sidebar:</strong> Open any Jira project and select <strong>Signport – Sign-off &amp; Billable Reports</strong> for full Export Studio, Template Library, Audit Logs, and Permissions.</li>
+      <li><strong>Global Studio:</strong> Open top navigation <strong>Apps → Signport Studio</strong>. Signport automatically discovers your accessible Jira projects and lets you switch projects cleanly.</li>
+      <li><strong>Issue Right Sidebar &amp; Actions Menu:</strong> Open any Jira issue and use the <strong>Signport</strong> context card or <strong>Actions → Export with Signport</strong> for one-click single-issue exports using your project's saved defaults.</li>
+      <li><strong>Issue Panel &amp; Jira App Settings:</strong> Full studio access inside an issue panel or under <strong>Jira Settings → Apps → Signport Settings &amp; Export Permissions</strong>.</li>
+    </ul>
+
+    <h2>2. Nine Built-In Zero-Code Templates</h2>
+    <ol>
+      <li><strong>Client Delivery &amp; Sign-Off Sheet</strong> — KPI summary cards, deliverable scope, <code>TOTAL</code> row, and side-by-side vendor/client signature &amp; company stamp boxes.</li>
+      <li><strong>Billable Timesheet &amp; Cost Statement</strong> — Parent + sub-task worklog roll-up with role-based or default hourly rates and live Excel <code>=SUM()</code> formulas.</li>
+      <li><strong>Client-Ready Release Notes</strong> — Customer changelog grouped by issue type with internal comments and financial columns hidden.</li>
+      <li><strong>Executive Project Health Summary</strong> — Completion KPIs, Story Points, status breakdown, and open follow-up items.</li>
+      <li><strong>UAT Test &amp; Defect Sign-Off</strong> — Structured acceptance clearance matrix distinguishing completed vs. pending items.</li>
+      <li><strong>Change Request &amp; Quote Approval</strong> — Change scope, effort impact, and commercial approval totals.</li>
+      <li><strong>Commercial Invoice</strong> — Contract/PO number, subtotal, flat discount, VAT/tax percentage, and total payable amount.</li>
+      <li><strong>Sprint Review &amp; Delivery Retrospective</strong> — Sprint completion progress, deliverables, and open follow-ups.</li>
+      <li><strong>Single-Issue Dossier</strong> — Complete issue record with description, sub-tasks, public comments, attachment register, and audit QR.</li>
+    </ol>
+
+    <h2>3. Export Formats &amp; Exact-Second Billing</h2>
+    <ul>
+      <li><strong>Formats:</strong> Built-in presets export native <strong>PDF (<code>.pdf</code>)</strong>, <strong>Word (<code>.docx</code>)</strong>, <strong>Excel (<code>.xlsx</code>)</strong>, <strong>CSV (<code>.csv</code>)</strong>, and <strong>Printable HTML (<code>.html</code>)</strong>.</li>
+      <li><strong>Complete Worklog &amp; Sub-Task Roll-Up:</strong> Follows Jira <code>nextPageToken</code> pagination across large multi-hundred-issue scopes using an async Forge queue, fetches all worklogs beyond Jira's 20-entry cap, prevents double-billing when both parent and sub-task appear in JQL, and reconciles exact seconds to the cent across <code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>JPY</code>, and <code>CNY</code>.</li>
+      <li><strong>Scope Selectors:</strong> Filter by inclusive <strong>Billing Period</strong> (<code>This month</code>, <code>Last month</code>, <code>All time</code>), <strong>Fix Version</strong>, <strong>Agile Sprint</strong>, <strong>Saved Filter</strong>, or custom project-scoped JQL.</li>
+      <li><strong>Worklog Audit Trail (Opt-in):</strong> Enable <em>Include detailed worklogs</em> to append a per-entry <code>Worklog Audit Trail</code> sheet in Excel and detailed appendix in PDF/Word/HTML.</li>
+      <li><strong>Portable CJK PDFs:</strong> Chinese, Japanese kana, and Korean Hangul automatically embed subsetted Noto Sans CJK SC glyphs without system fonts. Emoji and RTL scripts fail explicitly with guidance to export as Word or HTML.</li>
+    </ul>
+
+    <h2>4. Custom Templates (<code>.docx</code>, <code>.xlsx</code>, <code>.html</code>, <code>.json</code>)</h2>
+    <p>
+      In <strong>Template Library &amp; Store</strong>, download a starter file and English placeholder guide for any built-in preset, customize its layout in Microsoft Word, Excel, or HTML, and upload it per project (requires Project Admin permission). Uploaded templates export in their native format.
+    </p>
+    <div tabindex="0" role="region" aria-labelledby="tokens-caption" class="table-wrapper">
+      <table>
+        <caption id="tokens-caption">Supported Custom Template Placeholders</caption>
+        <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col">Supported Placeholders</th>
+            <th scope="col">Usage Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Document &amp; Commercial Scalars</th>
+            <td><code>${ProjectKey}</code>, <code>${ReportTitle}</code>, <code>${RecordId}</code>, <code>${SHA256}</code>, <code>${ContractPoNumber}</code>, <code>${ClientName}</code>, <code>${VendorName}</code>, <code>${Date}</code>, <code>${Currency}</code>, <code>${Subtotal}</code>, <code>${Discount}</code>, <code>${TaxRate}</code>, <code>${TaxAmount}</code>, <code>${TotalPayable}</code></td>
+            <td>Replaced anywhere in Word, Excel, or HTML. Hidden monetary totals output blank.</td>
+          </tr>
+          <tr>
+            <th scope="row">Block Placeholders</th>
+            <td><code>${CompanyLogo}</code>, <code>${IssuesTable}</code>, <code>${CommercialTotals}</code>, <code>${SignOffBlock}</code>, <code>${VerificationQr}</code></td>
+            <td>Must be the only text in its paragraph or cell. Excel expands <code>${IssuesTable}</code> only.</td>
+          </tr>
+          <tr>
+            <th scope="row">First-Issue Scalar Aliases</th>
+            <td><code>${Key}</code>, <code>${IssueKey}</code>, <code>${Summary}</code>, <code>${Assignee}</code>, <code>${AssigneeUserDisplayName}</code>, <code>${Status}</code>, <code>${IssueType}</code>, <code>${Description}</code>, <code>${Priority}</code>, <code>${Reporter}</code>, <code>${StoryPoints}</code>, <code>${Project}</code> (plus all column keys)</td>
+            <td>Resolve against the first issue row. Loops/conditionals are explicitly rejected; use <code>${IssuesTable}</code> for multi-issue exports.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5. Permissions, Role Rates &amp; Acceptance Record Verification</h2>
+    <ul>
+      <li><strong>Visual Role &amp; Member Picker:</strong> Open <strong>Permissions &amp; Settings</strong> and click <strong>Load Jira Roles &amp; Members</strong> to restrict exports by Jira project role and map team members to billable role hourly rates without looking up raw <code>accountId</code> strings.</li>
+      <li><strong>Verify Any Report:</strong> Open <strong>Audit Logs &amp; Seal Registry</strong> (or follow the internal Jira audit QR link inside an exported PDF/Word/HTML report while signed in to Jira), enter the <code>SP-...</code> ID, and click <strong>Verify Record</strong> to compare canonical and file SHA-256 digests.</li>
+      <li><strong>One-Click Support Diagnostics:</strong> If an export fails, copy or download the redacted <code>TRC-...</code> JSON bundle from the error banner or Audit Logs and send it to <a href="support.html">Support</a>.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Signport for Jira (`signport-for-jira`, v1.0.0).</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms / EULA</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

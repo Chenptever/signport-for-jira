@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy &amp; Data Security | Signport for Jira</title>
+  <meta name="description" content="Privacy Policy, Data Security, Forge scope justification, and KVS retention policy for Signport – Client Sign-off PDF & Excel Export for Jira.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Signport for Jira</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="docs.html">Documentation</a></li>
+          <li><a href="privacy.html" aria-current="page">Privacy &amp; Security</a></li>
+          <li><a href="terms.html">Terms / EULA</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="main-content" tabindex="-1">Privacy Policy, Data Security &amp; <code>Runs on Atlassian</code> Compliance Statement</h1>
+    <div class="meta-bar">
+      <span><strong>Effective / Last Updated:</strong> November 23, 2026</span>
+      <span><strong>Product:</strong> Signport – Client Sign-off PDF &amp; Excel Export for Jira (<code>v1.0.0</code>)</span>
+      <span><strong>Forge App ID:</strong> <code>7fd0bfb6-0b66-4f71-83f6-46f17af19678</code></span>
+    </div>
+
+    <h2>1. Zero External Data Egress (<code>Runs on Atlassian</code> Architecture)</h2>
+    <p>
+      <strong>Signport</strong> is engineered 100% natively on the Atlassian Forge platform (<code>nodejs22.x</code> runtime):
+    </p>
+    <ul>
+      <li><strong>No External Servers or Outbound Egress:</strong> Signport declares zero external fetch URLs or remote backend endpoints in <code>manifest.yml</code>. Jira issues, worklogs, comments, attachments, uploaded templates, and user profiles never leave Atlassian's cloud infrastructure.</li>
+      <li><strong>In-Tenant Sandbox Execution:</strong> JQL pagination, sub-task/worklog hydration, HTML/ADF sanitization, SHA-256 Acceptance Record hashing, native PDF generation (including bundled OFL Noto Sans CJK SC font subsetting), Word (<code>.docx</code>), Excel (<code>.xlsx</code>), CSV, and HTML rendering run exclusively inside Atlassian's isolated Forge runtime.</li>
+      <li><strong>Data Residency:</strong> Persisted configurations, custom templates, temporary transfer chunks, bounded diagnostics, and Acceptance Record digests live solely in <strong>Atlassian Forge Hosted Storage (<code>@forge/kvs</code> / <code>storage:app</code>)</strong>, inheriting your Jira Cloud tenant's Atlassian Data Residency and encryption controls in transit and at rest.</li>
+    </ul>
+
+    <h2>2. Forge Scopes &amp; Permissions Justification</h2>
+    <p>Signport requests only read-only Jira scopes plus Forge app storage. It never creates, modifies, transitions, or deletes Jira issues or worklogs.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="scopes-caption" class="table-wrapper">
+      <table>
+        <caption id="scopes-caption">Exact 1:1 Forge Scopes Declared in manifest.yml</caption>
+        <thead>
+          <tr>
+            <th scope="col">Forge Scope</th>
+            <th scope="col">Offline Impersonation</th>
+            <th scope="col">Purpose &amp; Scope of Access</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><code>storage:app</code></th>
+            <td>N/A</td>
+            <td>Stores per-project report defaults, custom templates, transient chunked transfers, bounded redacted error traces, and immutable Acceptance Record digests in Atlassian Forge KVS.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>read:jira-work</code></th>
+            <td><code>allowImpersonation: true</code></td>
+            <td>Reads accessible projects, project roles, fix versions, saved filters, issues, sub-tasks, complete worklogs, and public comments matching the caller's project-scoped JQL. Offline impersonation is used solely by the async <code>@forge/events</code> bulk-export worker so background exports run under the requesting user's exact Jira permissions.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>read:jira-user</code></th>
+            <td><code>allowImpersonation: true</code></td>
+            <td>Verifies the caller's Jira identity (<code>/rest/api/3/myself</code>), project browse/admin permissions, assignable project members, and role/group memberships both online and during async bulk exports requested by that user.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>read:project:jira</code></th>
+            <td>No (online only)</td>
+            <td>Reads project metadata and fix versions for the Scope &amp; Billing Rules picker and Global Studio project discovery.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>read:board-scope:jira-software</code></th>
+            <td>No (online only)</td>
+            <td>Lists Jira Software Scrum/Kanban boards associated with the selected project for Agile sprint scoping.</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>read:sprint:jira-software</code></th>
+            <td>No (online only)</td>
+            <td>Lists active, future, and closed sprints on the selected project's boards so users can scope deliverables by sprint.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Content Security Policy Note:</strong> <code>manifest.yml</code> enables <code>styles: ['unsafe-inline']</code> strictly for Custom UI and sandboxed printable report previews. Scripts in uploaded HTML templates are stripped server-side and isolated inside a script-disabled iframe (<code>sandbox=""</code>).
+    </div>
+
+    <h2>3. Storage Key Prefixes &amp; Data Retention Lifecycle (KVS TTL)</h2>
+    <div tabindex="0" role="region" aria-labelledby="ttl-caption" class="table-wrapper">
+      <table>
+        <caption id="ttl-caption">Forge KVS Storage Categories and Automatic Expiration</caption>
+        <thead>
+          <tr>
+            <th scope="col">Data Category</th>
+            <th scope="col">KVS Key Prefix</th>
+            <th scope="col">Retention / TTL</th>
+            <th scope="col">Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Template Upload Chunks</th>
+            <td><code>signport:upload:*</code></td>
+            <td><strong>15 minutes</strong></td>
+            <td>Temporary chunks during admin upload of <code>.docx</code>, <code>.xlsx</code>, <code>.html</code>, or <code>.json</code> templates; removed on assembly or TTL expiry.</td>
+          </tr>
+          <tr>
+            <th scope="row">Async Export Jobs &amp; Artifacts</th>
+            <td><code>signport:job:*</code>, <code>signport:blob:job-*</code></td>
+            <td><strong>24 hours</strong></td>
+            <td>Queue job progress and chunked export artifacts awaiting browser download; automatically purged after 24 hours.</td>
+          </tr>
+          <tr>
+            <th scope="row">Redacted Error Traces</th>
+            <td><code>signport:errtrace:*</code></td>
+            <td><strong>30 days</strong> (max 50/project)</td>
+            <td>Stage timings, error codes, redacted JQL structure/SHA-256 hash, and safe stack metadata for support troubleshooting without storing raw JQL values, comments, logos, or credentials.</td>
+          </tr>
+          <tr>
+            <th scope="row">Project Settings &amp; Custom Templates</th>
+            <td><code>signport:cfg:*</code>, <code>signport:tpl:*</code>, <code>signport:blob:*</code> (non-<code>job-</code>)</td>
+            <td>Until deleted by Project Admin or app uninstall</td>
+            <td>Per-project billing rules, role permissions, and admin-uploaded custom layouts.</td>
+          </tr>
+          <tr>
+            <th scope="row">Immutable Acceptance Records</th>
+            <td><code>signport:seal:*</code>, <code>signport:audit:*</code></td>
+            <td>Until app uninstall</td>
+            <td><code>SP-...</code> record ID, canonical SHA-256 digest, file SHA-256 hash, issue count, and totals (no raw issue descriptions or comments). Read-only verification remains available even if a subscription lapses.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Personal Data, Confidentiality &amp; GDPR / CCPA Compliance</h2>
+    <ul>
+      <li><strong>No Vendor PII Collection:</strong> We do not collect, transmit, sell, or profile end-user personal data outside your Atlassian Cloud tenant. Forge cloud logs whitelist only operational metadata (<code>traceId</code>, <code>projectKey</code>, <code>jobId</code>, <code>errorCode</code>, <code>failedStage</code>, HTTP status, and stage durations).</li>
+      <li><strong>Internal Comment Protection:</strong> By default, Signport strips internal Jira Service Management comments (<code>jsdPublic === false</code>) and role/group-restricted comments before rendering client-facing documents.</li>
+      <li><strong>Internal Jira Audit QR:</strong> Verification URLs and QR codes embedded in exported reports point directly to your Jira Cloud site and require authenticated Jira login plus project browse/export permission.</li>
+      <li><strong>Data Deletion &amp; Control:</strong> Project administrators may delete custom templates at any time inside Signport Studio. Uninstalling Signport from Jira Cloud removes app data stored in Forge KVS per Atlassian's platform lifecycle.</li>
+    </ul>
+
+    <h2>5. Privacy Contact</h2>
+    <p>
+      For privacy, security, or data protection inquiries, contact us at
+      <a href="mailto:chenyongqdu@gmail.com">chenyongqdu@gmail.com</a> or visit our <a href="support.html">Support page</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Signport for Jira (`signport-for-jira`, v1.0.0).</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="terms.html">Terms / EULA</a>
+        <a href="docs.html">Docs</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
