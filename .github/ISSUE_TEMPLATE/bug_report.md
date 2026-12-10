@@ -24,4 +24,4 @@ What you expected to happen.
 ## Privacy-Safe Diagnostic Bundle (`TRC-...`)
 If an error banner appeared, click **Copy Diagnostic JSON** or **Download Diagnostic JSON** and paste/attach the redacted `TRC-...json` bundle below.
 
-> **Privacy Reminder:** Do not paste confidential issue descriptions, customer names, worklog comments, or API tokens into public GitHub issues. For private troubleshooting, email `chenyongqdu@gmail.com`.
+> **Privacy Reminder:** Do not paste confidential issue descriptions, customer names, worklog comments, or API tokens into public GitHub issues. For private troubleshooting, email `support@signportstudio.com` (or `security@signportstudio.com` for security inquiries).

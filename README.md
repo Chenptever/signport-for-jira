@@ -19,6 +19,7 @@
 ## Reporting Bugs or Requesting Features
 
 - **Public Issue Tracker:** https://github.com/Chenptever/signport-for-jira/issues
-- **Direct Email / Security Inquiries:** chenyongqdu@gmail.com
+- **Support & General Inquiries:** support@signportstudio.com
+- **Security & Privacy Inquiries:** security@signportstudio.com
 
 When reporting an export issue, please attach the privacy-safe redacted `TRC-...json` diagnostic bundle from Signport's error banner or **Audit Logs & Seal Registry** — never post confidential Jira issue data, comments, or API tokens publicly.
