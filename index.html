@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Signport for Jira — Client Sign-Off PDF, Word &amp; Excel Export</title>
   <meta name="description" content="Signport turns Jira Cloud milestones, subtasks, and worklogs into verifiable client sign-off PDFs, Word documents, and finance-ready Excel statements — 100% Runs on Atlassian Forge.">
+  <link rel="canonical" href="https://signportstudio.com/">
+  <link rel="icon" type="image/png" href="assets/signport-logo-144x144.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Signport Studio">
+  <meta property="og:title" content="Signport for Jira — Client Sign-Off PDF, Word &amp; Excel Export">
+  <meta property="og:description" content="Zero-code client acceptance PDFs, native =SUM() Excel statements, and SHA-256 audit seals built 100% natively on Atlassian Forge (Runs on Atlassian).">
+  <meta property="og:url" content="https://signportstudio.com/">
+  <meta property="og:image" content="https://signportstudio.com/assets/signport-logo-144x144.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,12 +20,13 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="site-brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">S</span>
+        <img class="brand-logo" src="assets/signport-logo-144x144.png" alt="" width="32" height="32">
         <span>Signport for Jira</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
         <ul>
           <li><a href="index.html" aria-current="page">Overview</a></li>
+          <li><a href="#samples">Sample Exports</a></li>
           <li><a href="docs.html">Documentation</a></li>
           <li><a href="privacy.html">Privacy &amp; Security</a></li>
           <li><a href="terms.html">Terms / EULA</a></li>
@@ -28,7 +37,7 @@
   </header>
 
   <main>
-    <p><span class="badge">Runs on Atlassian Forge · Zero External Egress · v1.0.0</span></p>
+    <p><span class="badge">Runs on Atlassian Forge · Zero External Egress · Available on Atlassian Marketplace</span></p>
     <h1 id="main-content" tabindex="-1">Signport – Client Sign-off PDF &amp; Excel Export for Jira</h1>
     <p class="lead">
       Turn Jira Cloud milestones, sprints, sub-tasks, and worklogs into formal client acceptance documents
@@ -37,11 +46,74 @@
     </p>
 
     <div class="cta-row">
-      <a class="btn btn-primary" href="docs.html">Read Documentation</a>
-      <a class="btn" href="privacy.html">Privacy &amp; Security Policy</a>
-      <a class="btn" href="terms.html">Terms / EULA</a>
-      <a class="btn" href="support.html">Contact Support</a>
+      <a class="btn btn-primary" href="https://marketplace.atlassian.com/apps/2878392105/signport-client-sign-off-pdf-excel-export-for-jira" rel="noopener noreferrer">Try Free on Atlassian Marketplace</a>
+      <a class="btn" href="#samples">Download Sample Exports</a>
+      <a class="btn" href="docs.html">Read Documentation</a>
+      <a class="btn" href="privacy.html">Privacy &amp; Security</a>
     </div>
+
+    <section aria-labelledby="samples">
+      <h2 id="samples">Download Real Sample Exports</h2>
+      <p>
+        Every file below was generated directly by Signport's production export engine using sanitized demo data — inspect the real PDF layout, native Excel <code>=SUM()</code> formulas, and multilingual CJK typography before you install.
+      </p>
+
+      <div class="sample-grid">
+        <article class="card sample-card">
+          <header>
+            <h3>Client Delivery &amp; Sign-Off Sheet</h3>
+            <span class="format-pill">PDF · 35 KB</span>
+          </header>
+          <p>
+            Zero-watermark A4 landscape report with right-aligned logo header, 4 KPI cards, rolled-up sub-task hours, VAT/discount totals, dual-party signature &amp; stamp boxes, SHA-256 Acceptance Record, and internal Jira audit QR (internal JSM notes stripped).
+          </p>
+          <footer>
+            <a class="btn btn-primary" href="samples/signport-client-signoff-sample.pdf" download>Download PDF<span class="visually-hidden"> client delivery and sign-off sample</span></a>
+            <a class="btn" href="samples/signport-client-signoff-sample.pdf" target="_blank" rel="noopener noreferrer">Open in Browser<span class="visually-hidden"> client delivery and sign-off PDF</span></a>
+          </footer>
+        </article>
+
+        <article class="card sample-card">
+          <header>
+            <h3>Billable Timesheet &amp; Cost Statement</h3>
+            <span class="format-pill">XLSX · 11 KB</span>
+          </header>
+          <p>
+            Finance-ready workbook with 4 sheets (<code>Billable Statement</code>, <code>Commercial Terms</code>, <code>Worklog Audit Trail</code>, <code>Scenario</code>), atomic separated columns, tiered role hourly rates, and 7 live recalculating <code>=SUM()</code> formulas.
+          </p>
+          <footer>
+            <a class="btn btn-primary" href="samples/signport-billable-timesheet-sample.xlsx" download>Download Excel (.xlsx)<span class="visually-hidden"> billable timesheet and cost statement sample</span></a>
+          </footer>
+        </article>
+
+        <article class="card sample-card">
+          <header>
+            <h3>Editable Client Sign-Off Report</h3>
+            <span class="format-pill">DOCX · 29 KB</span>
+          </header>
+          <p>
+            Native Microsoft Word document generated from the exact same milestone scope, worklog totals, commercial terms, and dual-party sign-off block — ready for teams that append executive commentary before client sign-off.
+          </p>
+          <footer>
+            <a class="btn btn-primary" href="samples/signport-client-signoff-sample.docx" download>Download Word (.docx)<span class="visually-hidden"> editable client sign-off sample</span></a>
+          </footer>
+        </article>
+
+        <article class="card sample-card">
+          <header>
+            <h3>Multilingual CJK + English Sign-Off</h3>
+            <span class="format-pill">PDF · 55 KB</span>
+          </header>
+          <p>
+            Real PDF rendering Simplified Chinese (中文), Japanese (日本語), and Korean (한국어) alongside English using Signport's embedded Noto Sans CJK font subset — zero missing-glyph boxes and zero system font dependencies.
+          </p>
+          <footer>
+            <a class="btn btn-primary" href="samples/signport-multilingual-cjk-sample.pdf" download>Download CJK PDF<span class="visually-hidden"> multilingual Chinese Japanese Korean sign-off sample</span></a>
+            <a class="btn" href="samples/signport-multilingual-cjk-sample.pdf" target="_blank" rel="noopener noreferrer">Open in Browser<span class="visually-hidden"> multilingual CJK sign-off PDF</span></a>
+          </footer>
+        </article>
+      </div>
+    </section>
 
     <h2>Core Capabilities</h2>
     <div class="card-grid">
@@ -69,14 +141,15 @@
       <li><a href="privacy.html">Privacy Policy, Data Security &amp; Runs on Atlassian Compliance Statement</a> — exact 1:1 scope justification, offline impersonation scope, and Forge KVS TTL retention schedule.</li>
       <li><a href="terms.html">End User License Agreement (EULA) &amp; Terms of Use</a> — Atlassian Marketplace licensing, read-only audit retention, and warranty terms.</li>
       <li><a href="docs.html">User Guide &amp; Placeholder Reference</a> — setup, scopes, billing periods, custom templates, and verification workflow.</li>
-      <li><a href="support.html">Support &amp; Troubleshooting</a> — contact channels, response SLA, and redacted <code>TRC-...</code> diagnostic bundle guide.</li>
+      <li><a href="support.html">Support &amp; Troubleshooting</a> — contact channels (<code>support@signportstudio.com</code> / <code>security@signportstudio.com</code>), response SLA, and redacted <code>TRC-...</code> diagnostic bundle guide.</li>
     </ul>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© 2026 Signport for Jira (`signport-for-jira`, v1.0.0). Built natively on Atlassian Forge.</span>
+      <span>© 2026 Signport Studio · Signport for Jira (<code>signport-for-jira</code>, v1.0.0). Built natively on Atlassian Forge.</span>
       <div class="footer-links">
+        <a href="https://marketplace.atlassian.com/apps/2878392105/signport-client-sign-off-pdf-excel-export-for-jira" rel="noopener noreferrer">Marketplace</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms / EULA</a>
         <a href="docs.html">Docs</a>

@@ -6,13 +6,14 @@
 
 ---
 
-## Live Pages (GitHub Pages)
+## Live Pages (`signportstudio.com`)
 
-- **Overview:** https://chenptever.github.io/signport-for-jira/
-- **Documentation & User Guide:** https://chenptever.github.io/signport-for-jira/docs.html
-- **Privacy Policy & Data Security:** https://chenptever.github.io/signport-for-jira/privacy.html
-- **Terms of Use / EULA:** https://chenptever.github.io/signport-for-jira/terms.html
-- **Support & SLA:** https://chenptever.github.io/signport-for-jira/support.html
+- **Overview & Sample Exports:** https://signportstudio.com/
+- **Atlassian Marketplace Listing:** https://marketplace.atlassian.com/apps/2878392105/signport-client-sign-off-pdf-excel-export-for-jira
+- **Documentation & User Guide:** https://signportstudio.com/docs.html
+- **Privacy Policy & Data Security:** https://signportstudio.com/privacy.html
+- **Terms of Use / EULA:** https://signportstudio.com/terms.html
+- **Support & SLA:** https://signportstudio.com/support.html
 
 ---
 

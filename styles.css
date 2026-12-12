@@ -99,6 +99,14 @@ body {
   text-decoration: none;
 }
 
+.brand-logo {
+  display: block;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 0.45rem;
+  flex-shrink: 0;
+}
+
 .brand-mark {
   display: inline-grid;
   place-items: center;
@@ -215,6 +223,77 @@ p, li {
 
 .card h3 {
   margin-block-start: 0;
+}
+
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.15rem;
+  margin-block: 1.25rem 1.5rem;
+}
+
+.sample-card {
+  container-type: inline-size;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0.65rem;
+  align-content: start;
+}
+
+.sample-card > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+}
+
+.sample-card > header h3 {
+  margin: 0;
+  flex: 1 1 11rem;
+}
+
+.format-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.sample-card > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.sample-card > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block-start: 0.35rem;
+}
+
+.sample-card > footer .btn {
+  font-size: 0.88rem;
+  min-block-size: 2.35rem;
+  padding: 0.4rem 0.85rem;
+}
+
+.btn:hover {
+  background: var(--surface-strong);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  background: var(--accent);
 }
 
 .callout {
@@ -337,7 +416,7 @@ a {
   .site-nav a[aria-current="page"] {
     outline: 2px solid Highlight;
   }
-  .card, .callout, .table-wrapper {
+  .card, .callout, .table-wrapper, .format-pill {
     border: 1px solid CanvasText;
   }
 }
